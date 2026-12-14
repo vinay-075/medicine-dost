@@ -1,0 +1,13 @@
+
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "medicine-dost",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101b33">
+    <title>Medicine Dost | Admin</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <section class="login-shell" id="loginShell" aria-labelledby="loginTitle">
+        <form class="login-card" id="loginForm">
+            <a class="brand brand-dark" href="index.html"><span class="brand-mark">+</span> Medicine Dost</a>
+            <p class="eyebrow">SECURE WORKSPACE</p>
+            <h1 id="loginTitle">Welcome back</h1>
+            <p class="muted">Sign in to manage patient enquiries.</p>
+            <label for="password">Admin password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <button class="button button-primary login-button" type="submit">Sign in</button>
+            <p class="notice" id="loginMessage" role="status" aria-live="polite"></p>
+            <a class="back-link" href="index.html">← Back to website</a>
+        </form>
+    </section>
+
+    <div class="app-shell" id="appShell" hidden>
+        <aside class="sidebar">
+            <a class="brand" href="#dashboard"><span class="brand-mark">+</span> Medicine Dost</a>
+            <p class="nav-caption">WORKSPACE</p>
+            <nav aria-label="Admin navigation">
+                <a class="nav-link active" href="#dashboard"><span class="nav-icon">▦</span> Overview</a>
+                <a class="nav-link" href="#enquiries"><span class="nav-icon">▤</span> Enquiries</a>
+                <a class="nav-link" href="index.html"><span class="nav-icon">↗</span> Visit website</a>
+            </nav>
+            <div class="sidebar-footer">
+                <span class="online-dot"></span>
+                <span>Private admin session</span>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">MEDICINE DOST / ADMIN</p>
+                    <h1>Overview</h1>
+                </div>
+                <div class="topbar-actions">
+                    <span class="session-label"><span class="online-dot"></span> Connected</span>
+                    <button class="button button-quiet" id="logoutButton" type="button">Sign out</button>
+                </div>
+            </header>
+
+            <section id="dashboard" class="welcome-banner">
+                <div>
+                    <p class="eyebrow">ENQUIRY MANAGEMENT</p>
+                    <h2>Your support desk, at a glance.</h2>
+                    <p>Review incoming requests and keep each case up to date.</p>
+                </div>
+                <div class="banner-symbol" aria-hidden="true">+</div>
+            </section>
+
+            <section class="stats-grid" aria-label="Enquiry summary">
+                <article class="stat-card">
+                    <div class="stat-heading"><span class="stat-icon icon-blue">▤</span><span class="stat-label">Total enquiries</span></div>
+                    <strong id="total">0</strong>
+                    <span class="stat-foot">All recorded requests</span>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-heading"><span class="stat-icon icon-purple">✦</span><span class="stat-label">New</span></div>
+                    <strong id="newCount">0</strong>
+                    <span class="stat-foot">Awaiting first review</span>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-heading"><span class="stat-icon icon-amber">◷</span><span class="stat-label">In progress</span></div>
+                    <strong id="pending">0</strong>
+                    <span class="stat-foot">Currently being handled</span>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-heading"><span class="stat-icon icon-green">✓</span><span class="stat-label">Completed</span></div>
+                    <strong id="completed">0</strong>
+                    <span class="stat-foot">Successfully resolved</span>
+                </article>
+            </section>
+
+            <section id="enquiries" class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">INBOX</p>
+                        <h2>Customer enquiries</h2>
+                        <p class="muted">Real requests submitted through your website.</p>
+                    </div>
+                    <span class="live-badge"><span class="online-dot"></span> Live data</span>
+                </div>
+                <div class="toolbar">
+                    <label class="search-box">
+                        <span aria-hidden="true">⌕</span>
+                        <input type="search" id="search" placeholder="Search name or phone" aria-label="Search enquiries">
+                    </label>
+                    <label class="filter-label" for="filter">Status</label>
+                    <select id="filter" class="filter-select">
+                        <option value="All">All statuses</option>
+                        <option value="New">New</option>
+                        <option value="Pending">In progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+                <p class="notice page-notice" id="pageMessage" role="status" aria-live="polite"></p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">REQUEST</th>
+                                <th scope="col">CUSTOMER</th>
+                                <th scope="col">ASSISTANCE</th>
+                                <th scope="col">MESSAGE</th>
+                                <th scope="col">RECEIVED</th>
+                                <th scope="col">STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="requestList"></tbody>
+                    </table>
+                </div>
+                <p class="table-foot" id="resultCount"></p>
+            </section>
+            <footer>Medicine Dost <span>·</span> Private administration</footer>
+        </main>
+    </div>
+    <script src="admin.js"></script>
+</body>
+</html>
